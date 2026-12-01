@@ -1,5 +1,5 @@
 lockfile_version: '4'
-apm_version: 0.39.1
+apm_version: 0.39.2
 manifest_targets:
 - claude
 - codex
@@ -8,7 +8,7 @@ dependencies:
 - repo_url: autofac/.github
   name: .github-autofac-pull-request-reviewer
   host: github.com
-  resolved_commit: 5fe29021ff90d44dfd9f3bfb6cea1825cfe6f8d8
+  resolved_commit: 6e7805d7a77c1ed445d4a3ce52610169f8955598
   version: 1.0.0
   virtual_path: .apm/agents/autofac-pull-request-reviewer.agent.md
   is_virtual: true
@@ -25,7 +25,7 @@ dependencies:
 - repo_url: autofac/.github
   name: .github-commit
   host: github.com
-  resolved_commit: 5fe29021ff90d44dfd9f3bfb6cea1825cfe6f8d8
+  resolved_commit: 6e7805d7a77c1ed445d4a3ce52610169f8955598
   version: 1.0.0
   virtual_path: .apm/instructions/commit.instructions.md
   is_virtual: true
@@ -38,7 +38,7 @@ dependencies:
 - repo_url: autofac/.github
   name: .github-documentation
   host: github.com
-  resolved_commit: 5fe29021ff90d44dfd9f3bfb6cea1825cfe6f8d8
+  resolved_commit: 6e7805d7a77c1ed445d4a3ce52610169f8955598
   version: 1.0.0
   virtual_path: .apm/instructions/documentation.instructions.md
   is_virtual: true
@@ -51,7 +51,7 @@ dependencies:
 - repo_url: autofac/.github
   name: .github-github-actions
   host: github.com
-  resolved_commit: 5fe29021ff90d44dfd9f3bfb6cea1825cfe6f8d8
+  resolved_commit: 6e7805d7a77c1ed445d4a3ce52610169f8955598
   version: 1.0.0
   virtual_path: .apm/instructions/github-actions.instructions.md
   is_virtual: true
@@ -66,7 +66,7 @@ dependencies:
 - repo_url: autofac/.github
   name: .github-issues
   host: github.com
-  resolved_commit: 5fe29021ff90d44dfd9f3bfb6cea1825cfe6f8d8
+  resolved_commit: 6e7805d7a77c1ed445d4a3ce52610169f8955598
   version: 1.0.0
   virtual_path: .apm/instructions/issues.instructions.md
   is_virtual: true
@@ -79,7 +79,7 @@ dependencies:
 - repo_url: autofac/.github
   name: .github-markdown
   host: github.com
-  resolved_commit: 5fe29021ff90d44dfd9f3bfb6cea1825cfe6f8d8
+  resolved_commit: 6e7805d7a77c1ed445d4a3ce52610169f8955598
   version: 1.0.0
   virtual_path: .apm/instructions/markdown.instructions.md
   is_virtual: true
@@ -94,7 +94,7 @@ dependencies:
 - repo_url: autofac/.github
   name: .github-project-context
   host: github.com
-  resolved_commit: 5fe29021ff90d44dfd9f3bfb6cea1825cfe6f8d8
+  resolved_commit: 6e7805d7a77c1ed445d4a3ce52610169f8955598
   version: 1.0.0
   virtual_path: .apm/instructions/project-context.instructions.md
   is_virtual: true
@@ -107,7 +107,7 @@ dependencies:
 - repo_url: autofac/.github
   name: .github-pull-request
   host: github.com
-  resolved_commit: 5fe29021ff90d44dfd9f3bfb6cea1825cfe6f8d8
+  resolved_commit: 6e7805d7a77c1ed445d4a3ce52610169f8955598
   version: 1.0.0
   virtual_path: .apm/instructions/pull-request.instructions.md
   is_virtual: true
@@ -120,7 +120,7 @@ dependencies:
 - repo_url: autofac/.github
   name: review-autofac-pull-request
   host: github.com
-  resolved_commit: 5fe29021ff90d44dfd9f3bfb6cea1825cfe6f8d8
+  resolved_commit: 6e7805d7a77c1ed445d4a3ce52610169f8955598
   version: unknown
   virtual_path: .apm/skills/review-autofac-pull-request
   is_virtual: true
