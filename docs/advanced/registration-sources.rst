@@ -232,3 +232,12 @@ Now when you resolve one of your handler consumers, you'll get the correct handl
       // [A] Handled: ConsumerA
       consumer.DoWork();
     }
+
+Components That Expose Several Services
+---------------------------------------
+
+Autofac asks a source for each service separately, and adds what the source returns only for the service it asked about. A component that also exposes other services is not added for them; each of those services asks the source itself, and components that don't expose the requested service are ignored.
+
+So a component that several services share, such as a single instance exposed as both ``IFirst`` and ``ISecond``, must be returned as the same ``IComponentRegistration`` object each time a container asks. A source that builds a new one each time gives every service its own component, and a single instance becomes one instance per service.
+
+Keep the registration for the container that asked for it, not for the source as a whole. One source can serve several containers, and child lifetime scopes copy a container's sources when ``IsAdapterForIndividualComponents`` is ``true``. A registration given to two of them is shared between them: its pipeline is built twice, which fails, and disposing one disposes its activator for all. Each container passes its own ``registrationAccessor``, and a new one for each query made while it is being built, so key what you keep weakly on that instance, for example with ``ConditionalWeakTable<object, ...>``. Registrations then stay apart, reflect the configuration as it was when they were made, and are released with their container.
