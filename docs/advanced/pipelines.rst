@@ -152,6 +152,8 @@ If you want to add a piece of middleware to all registrations, you can use the `
         };
     };
 
+``Registered`` handlers run while the container is still adding the component, and other threads may be resolving other services at the same time. Keep handlers to configuring the registration: don't resolve from the container inside one. Another thread looking up the same component waits for the handler. If that wait would never end, because the handler needs something the waiting thread holds, Autofac throws a ``DependencyResolutionException`` on one of the threads. It throws on the waiting thread where it can, but when both threads are in handlers, one handler throws, and that component can't be resolved afterward. A wait that involves your own locks can't be detected and still deadlocks.
+
 
 ResolveRequestContext
 =====================

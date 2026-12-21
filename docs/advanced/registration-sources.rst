@@ -232,3 +232,14 @@ Now when you resolve one of your handler consumers, you'll get the correct handl
       // [A] Handled: ConsumerA
       consumer.DoWork();
     }
+
+Components That Expose Several Services
+---------------------------------------
+
+Autofac asks a source for each service separately, and adds what the source returns only for the service it asked about. A component that also exposes other services is not added for them; each of those services asks the source itself, and components that don't expose the requested service are ignored.
+
+So a component that several services share, such as a single instance exposed as both ``IFirst`` and ``ISecond``, must be returned as the same ``IComponentRegistration`` object each time a container asks. A source that builds a new one each time gives every service its own component, and a single instance becomes one instance per service.
+
+Keep the registration for the container that asked for it, not for the source as a whole. One source can serve several containers, and child lifetime scopes copy a container's sources when ``IsAdapterForIndividualComponents`` is ``true``. A registration given to two of them is shared between them: the second gets the pipeline built for the first, so its ``PipelineBuilding`` handlers fail, and disposing one disposes its activator for all. Each container passes its own ``registrationAccessor``, and a new one for each lookup made before it is complete, so key what you keep weakly on that instance, for example with ``ConditionalWeakTable<object, ...>``. Registrations then stay apart, reflect the configuration as it was when they were made, and are released with their container.
+
+Registrations are added as your source returns them. If it looks up other services, or a ``Registered`` or ``PipelineBuilding`` handler for one of its registrations resolves, while another thread is resolving, Autofac may stop it with a ``DependencyResolutionException`` to break a deadlock. It is then queried again, and the registrations it had already returned are skipped by position. A load-context scope's lookup of its parent's registrations does the same after any exception, even one another source caught while looking up the same service. A source that returns more than one must therefore return the same ones in the same order each time. A source that leaves out what is already registered can lose registrations, unless it returns one at most.
