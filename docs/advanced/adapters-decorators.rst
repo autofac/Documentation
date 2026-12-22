@@ -153,7 +153,7 @@ You can use that context to make decisions in your decorators if you want. It ca
       }
     }
 
-``RegisterDecorator`` and ``RegisterGenericDecorator`` return a builder for the decorator's own registration, which offers ``WithCondition``, ``WithMetadata``, and ``ConfigurePipeline``. Middleware added with :doc:`ConfigurePipeline <pipelines>` runs when the decorator is activated, so it can wrap or replace the decorator rather than the component underneath. This is how an integration can intercept the outermost decorator. Configure the decorator any time before the container is built; the builder throws after that.
+``RegisterDecorator`` and ``RegisterGenericDecorator`` return a builder for the decorator's own registration, which offers ``WithCondition``, ``WithMetadata``, and ``ConfigurePipeline``. Middleware added with :doc:`ConfigurePipeline <pipelines>` runs when the decorator is activated, so it can wrap or replace the decorator rather than the component underneath. This is how an integration can intercept the outermost decorator. The ``Condition`` and ``Metadata`` properties hold what is already configured, so an integration can combine its own condition or metadata with them. Configure the decorator any time before the container is built; the builder throws after that.
 
 .. sourcecode:: csharp
 
