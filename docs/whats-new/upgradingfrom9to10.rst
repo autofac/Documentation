@@ -17,6 +17,11 @@ Autofac now asks a registration source for each service separately, so different
 
 The sources Autofac ships, including open generics, adapters, and decorators, already follow these rules.
 
+Decorator Registration
+======================
+
+``RegisterDecorator`` and ``RegisterGenericDecorator`` used to return ``void`` and now return a builder for configuring the decorator (`issue #1416 <https://github.com/autofac/Autofac/issues/1416>`_); see :doc:`../advanced/adapters-decorators`. The overloads that take a key are unchanged. Code that calls these methods needs only a recompile, unless it passes one as a method group where an ``Action`` is expected.
+
 Registered Handlers and Deadlocks
 =================================
 
