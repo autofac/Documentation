@@ -55,7 +55,7 @@ Until that resolve finishes, another thread that resolves the same shared instan
 
 To avoid this:
 
-- Break the cycle instead of allowing it. Take a ``Lazy<T>`` or ``Func<T>`` on one side, so that dependency is resolved when first used, after the other component is finished. See :doc:`../resolve/relationships`.
+- Break the cycle instead of allowing it. Take a ``Lazy<T>`` or ``Func<T>`` on one side, so that dependency is resolved when first used, after the other component is finished. See :doc:`../resolve/relationships`. Don't use it in the constructor, which crashes the process; see :ref:`circular-dependencies-nested-resolve`.
 - Resolve a ``SingleInstance()`` component once on a single thread before other threads can reach it, at application startup or with :doc:`AutoActivate() <../lifetime/startup>`. Every later resolve gets the finished instance. An ``InstancePerLifetimeScope()`` component is only at risk when several threads resolve from the same scope at once.
 - Do work that other code relies on in ``OnActivating`` rather than ``OnActivated``. ``OnActivating`` runs before the instance is shared.
 

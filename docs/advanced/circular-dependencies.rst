@@ -83,3 +83,25 @@ Constructor/Constructor Dependencies
 Two types with circular constructor dependencies are **not supported**. You will get an exception when you try to resolve types registered in this manner.
 
 You may be able to work around this using the DynamicProxy2 extension and some creative coding.
+
+.. _circular-dependencies-nested-resolve:
+
+Known Issue: Resolving in a Constructor
+=======================================
+
+Autofac finds a cycle only within one resolve. When a constructor resolves another service itself, through an injected ``IComponentContext``, ``ILifetimeScope``, ``Lazy<T>``, or ``Func<T>``, that starts a new resolve, and Autofac can't see a cycle that runs through it. If that service depends on the component being constructed, Autofac never throws: construction repeats until the stack runs out, and the process crashes with a ``StackOverflowException`` that can't be caught.
+
+.. sourcecode:: csharp
+
+    class A
+    {
+      // Crashes the process: resolving B needs an A, whose constructor resolves B again.
+      public A(IComponentContext context) => context.Resolve<B>();
+    }
+
+    class B
+    {
+      public B(A a) { }
+    }
+
+To avoid this issue, don't resolve from the container in a constructor. Take the dependency as a constructor parameter instead, so Autofac reports the cycle as a ``DependencyResolutionException``. If you need a ``Lazy<T>`` or ``Func<T>`` to break a cycle, read ``Value`` or call the function only after the constructor returns. A registration delegate is not affected when it resolves through its ``c`` parameter, because that stays within the same resolve.
