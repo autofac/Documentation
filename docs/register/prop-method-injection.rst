@@ -64,6 +64,8 @@ In the above example, resolving ``MyComponent`` would populate ``Logger`` in the
   Autofac does *not* consider the nullability of the type of a required property to indicate any sort of "optional" required property. If the property is marked as ``required``,
   then it is required, and must be injected, or provided via a parameter, regardless of its nullability.
 
+From Autofac 10.0, required properties can take part in :doc:`circular dependencies <../advanced/circular-dependencies>` when the component is registered with ``PropertiesAutowired(PropertyWiringOptions.AllowCircularDependencies)``. Autofac still checks during activation that each required property can be supplied, but sets it only once the whole resolve has finished, so ``OnActivating`` handlers and components that use the instance during the same resolve see it unset. Use ``OnActivated`` to see the finished instance.
+
 Required Properties and Constructors
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

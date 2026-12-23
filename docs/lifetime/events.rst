@@ -51,6 +51,8 @@ OnActivated
 
 The ``OnActivated`` event is raised once a component is fully constructed. Here you can perform application-level tasks that depend on the component being fully constructed - *these should be rare*.
 
+For a shared component, the event is raised at the end of the resolve that created it, after the instance is shared, so another thread can get the instance before the handler has run. Do work that other code relies on in ``OnActivating`` instead; see :doc:`../advanced/concurrency`.
+
 OnRelease
 =========
 

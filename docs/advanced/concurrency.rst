@@ -41,6 +41,24 @@ Take care also not to initialize components with closures over the "c" parameter
 
 The container hierarchy mechanism further reduces locking, by maintaining local copies of the component registrations for any factory/container components. Once the initial registration copy has been made, a thread using an 'inner' container can create or access such components without blocking any other thread.
 
+Shared Instances That Aren't Finished Yet
+=========================================
+
+A shared component, such as one registered with ``SingleInstance()`` or ``InstancePerLifetimeScope()``, is normally finished before any other thread can get it. Autofac builds it while holding a lock, and shares it only once its constructor, required properties, ``PropertiesAutowired()``, and ``OnActivating`` handlers have all run.
+
+Two features share the instance first and finish it at the end of the resolve that created it:
+
+- Properties set by ``PropertiesAutowired(PropertyWiringOptions.AllowCircularDependencies)``, including required properties from Autofac 10.0. Sharing the instance early is what lets the other side of a :doc:`circular dependency <circular-dependencies>` get it.
+- ``OnActivated`` handlers.
+
+Until that resolve finishes, another thread that resolves the same shared instance gets it with those properties unset and before its ``OnActivated`` handlers have run. Nothing reports this: the other thread just sees ``null`` properties. If setting one of those properties, or an ``OnActivated`` handler, throws, the instance stays shared in that state, and later resolves get it too.
+
+To avoid this:
+
+- Break the cycle instead of allowing it. Take a ``Lazy<T>`` or ``Func<T>`` on one side, so that dependency is resolved when first used, after the other component is finished. See :doc:`../resolve/relationships`.
+- Resolve a ``SingleInstance()`` component once on a single thread before other threads can reach it, at application startup or with :doc:`AutoActivate() <../lifetime/startup>`. Every later resolve gets the finished instance. An ``InstancePerLifetimeScope()`` component is only at risk when several threads resolve from the same scope at once.
+- Do work that other code relies on in ``OnActivating`` rather than ``OnActivated``. ``OnActivating`` runs before the instance is shared.
+
 Lifetime Events
 ===============
 
