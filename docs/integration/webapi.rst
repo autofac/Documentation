@@ -8,9 +8,6 @@ Web API integration provides dependency injection integration for controllers, m
 
 **This page explains ASP.NET classic Web API integration.** If you are using ASP.NET Core, :doc:`see the ASP.NET Core integration page <aspnetcore>`.
 
-.. contents::
-  :local:
-
 Quick Start
 ===========
 To get Autofac integrated with Web API you need to reference the Web API integration NuGet package, register your controllers, and set the dependency resolver. You can optionally enable other features as well.

@@ -6,9 +6,6 @@ It can be desirable to try to keep references to the Autofac assemblies and IoC 
 
 **No one idea here will solve all of your problems.** You will need to mix and match based on the structure of your application and what you're trying to accomplish.
 
-.. contents::
-  :local:
-
 Application Startup
 ===================
 

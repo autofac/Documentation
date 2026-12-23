@@ -6,9 +6,6 @@ In applications that have a request/response semantic (e.g., :doc:`ASP.NET MVC <
 
 In order to understand per-request lifetime, you should have a good understanding of :doc:`how dependency lifetime scopes work in general <../lifetime/instance-scope>`. Once you understand how dependency lifetime scopes work, per-request lifetime scope is easy.
 
-.. contents::
-  :local:
-
 Note on ASP.NET Core
 ====================
 As noted in the :doc:`ASP.NET Core integration docs <../integration/aspnetcore>`, **ASP.NET Core doesn't have a specific per-request scope.** Everything is registered ``InstancePerLifetimeScope()`` instead of ``InstancePerRequest()`` for ASP.NET Core.

@@ -65,9 +65,7 @@ When you register things in Autofac, you might have registrations that look like
 
 The only time you know the email server address is at runtime - maybe through a context or environment parameter, maybe through configuration.
 
-.. contents:: **How do you get the configured/environment/context parameter to the email server when you resolve the notifier?**
-  :local:
-  :depth: 1
+**How do you get the configured/environment/context parameter to the email server when you resolve the notifier?**
 
 Option 1: Register Using a Lambda
 =================================

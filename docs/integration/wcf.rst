@@ -6,9 +6,6 @@ WCF integration for both clients and services requires the `Autofac.Wcf NuGet pa
 
 WCF integration provides dependency injection integration for services as well as client proxies.  **Due to WCF internals, there is no explicit support in WCF for per-request lifetime dependencies.**
 
-.. contents::
-  :local:
-
 Clients
 =======
 

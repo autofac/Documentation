@@ -10,9 +10,6 @@ Further, as of ASP.NET Core 3.0, there's a "generic app hosting" mechanism in pl
 
 If you're using .NET Core without ASP.NET Core (and/or without the generic hosting), :doc:`there's a simpler example here <netcore>` showing that integration.
 
-.. contents::
-  :local:
-
 Quick Start
 ===========
 

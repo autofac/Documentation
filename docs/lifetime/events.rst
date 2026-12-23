@@ -4,9 +4,6 @@ Lifetime Events
 
 Autofac exposes events that can be hooked at various stages in instance lifecycle. These are subscribed to during component registration (or alternatively by attaching to the ``IComponentRegistration`` interface.
 
-.. contents::
-  :local:
-
 OnPreparing
 ===========
 

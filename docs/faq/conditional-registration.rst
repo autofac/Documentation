@@ -4,9 +4,6 @@ How do I conditionally register components?
 
 There are times when you want to pick what gets registered in the container at runtime, maybe based on an environment variable or application parameter. Here are some options...
 
-.. contents::
-  :local:
-
 Use Configuration
 =================
 

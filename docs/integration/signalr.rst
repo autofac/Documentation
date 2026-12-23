@@ -8,9 +8,6 @@ SignalR integration provides dependency injection integration for SignalR hubs. 
 
 Along with this documentation that's Autofac specific, you may also be interested in the `Microsoft documentation on SignalR and dependency injection. <https://learn.microsoft.com/en-us/aspnet/signalr/overview/advanced/dependency-injection>`_
 
-.. contents::
-  :local:
-
 Quick Start
 ===========
 To get Autofac integrated with SignalR you need to reference the SignalR integration NuGet package, register your hubs, and set the dependency resolver.

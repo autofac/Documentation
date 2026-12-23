@@ -31,10 +31,6 @@ Relationship                                        Type                        
 *A* needs to choose *B* based on *X*                ``IIndex<X,B>``                                      :doc:`Keyed Service <../advanced/keyed-services>` Lookup
 =================================================== ==================================================== =======================================================
 
-.. contents:: Relationship Type Details
-  :local:
-  :depth: 1
-
 
 Direct Dependency (B)
 ---------------------
