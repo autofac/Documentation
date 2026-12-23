@@ -93,3 +93,5 @@ Autofac allows you to add registrations "on the fly" as you create lifetime scop
     // The additional registrations will be available
     // only in this lifetime scope.
   }
+
+To add types from plugin assemblies loaded into an ``AssemblyLoadContext``, so they can be unloaded after the scope is disposed, create the scope with ``BeginLoadContextLifetimeScope`` instead; see :doc:`../advanced/scopes-loadcontexts`.
