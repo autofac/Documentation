@@ -17,6 +17,11 @@ Autofac now asks a registration source for each service separately, so different
 
 The sources Autofac ships, including open generics, adapters, and decorators, already follow these rules.
 
+Load-Context Lifetime Scopes
+============================
+
+A scope from ``BeginLoadContextLifetimeScope`` runs its own copy of each ``IPerScopeRegistrationSource``, such as ``AnyConcreteTypeNotAlreadyRegisteredSource`` and the one that provides ``IEnumerable<T>``, and no longer also gets what those sources provided in the container (`issue #1541 <https://github.com/autofac/Autofac/issues/1541>`_). A ``SingleInstance`` component from ``AnyConcreteTypeNotAlreadyRegisteredSource`` is now the scope's own, where before the scope shared the container's if the container had resolved the type first. Collections there no longer list a per-scope source's components twice. See :doc:`../advanced/scopes-loadcontexts`.
+
 Decorator Registration
 ======================
 
