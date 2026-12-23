@@ -11,7 +11,7 @@ This is when you have one class (``DependsByProperty1``) that takes a property d
 
 If you have this situation, there are some important things to remember:
 
- * **Make the property dependencies settable.** The properties must be writeable.
+ * **Make the property dependencies settable.** The properties must be writeable. From Autofac 10.0, they can also be :doc:`required properties <../register/prop-method-injection>`.
  * **Register the types using** ``PropertiesAutowired``. Be sure to set the behavior to allow circular dependencies.
  * **Neither type can be registered as** ``InstancePerDependency``. If either type is set to factory scope you won't get the results you're looking for (where the two types refer to each other). You can scope them however you like - ``SingleInstance``, ``InstancePerLifetimeScope``, or any other scope - just not factory.
 
