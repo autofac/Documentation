@@ -10,9 +10,6 @@ MVC integration provides dependency injection integration for controllers, model
 
 **This page explains ASP.NET classic MVC integration.** If you are using ASP.NET Core, :doc:`see the ASP.NET Core integration page <aspnetcore>`.
 
-.. contents::
-  :local:
-
 Quick Start
 ===========
 To get Autofac integrated with MVC you need to reference the MVC integration NuGet package, register your controllers, and set the dependency resolver. You can optionally enable other features as well.

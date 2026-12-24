@@ -6,9 +6,6 @@ Because Autofac isn't the thing that loads it. **Autofac scans assemblies you ha
 
 This trips people up because plugins usually get wired up through the container, so a plugin that fails to show up looks like a registration problem. If the type isn't in the container, the question to ask first is whether the assembly was ever loaded - not whether the scan matched.
 
-.. contents::
-  :local:
-
 Confirming Where the Problem Is
 ===============================
 

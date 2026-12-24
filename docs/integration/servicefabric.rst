@@ -4,9 +4,6 @@ Service Fabric
 
 The `Autofac.ServiceFabric <https://www.nuget.org/packages/Autofac.ServiceFabric>`_ package enables integration of Autofac with `Service Fabric <https://azure.microsoft.com/en-us/services/service-fabric/>`_ services.
 
-.. contents::
-  :local:
-
 Quick Start
 ===========
 

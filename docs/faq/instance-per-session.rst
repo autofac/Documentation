@@ -8,9 +8,6 @@ In ASP.NET the notion of "instance per request" is inherently supported, but you
 
 Also, **this information is for ASP.NET MVC classic, not ASP.NET Core** but the same challenges will apply. Most likely this will not be updated for ASP.NET Core. It will probably also not be updated for Web API, web forms, or any other integration. You will need to take the ideas here and adapt them as needed.
 
-.. contents::
-  :local:
-
 Why This is a Bad Idea
 ======================
 

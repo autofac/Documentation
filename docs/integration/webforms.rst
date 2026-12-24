@@ -8,9 +8,6 @@ Web forms integration provides dependency injection integration for code-behind 
 
 **This page explains ASP.NET classic web forms integration.** If you are using ASP.NET Core, :doc:`see the ASP.NET Core integration page <aspnetcore>`.
 
-.. contents::
-  :local:
-
 Quick Start
 ===========
 To get Autofac integrated with web forms you need to reference the web forms integration NuGet package, add the modules to ``web.config``, and implement ``IContainerProviderAccessor`` on your ``Global`` application class.

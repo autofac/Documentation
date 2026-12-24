@@ -56,9 +56,7 @@ When you register things in Autofac, you might have registrations that look like
 
 
 
-.. contents:: **How do you make sure the shipping processor gets the postal service strategy and the customer notifier gets the email strategy?**
-  :local:
-  :depth: 1
+**How do you make sure the shipping processor gets the postal service strategy and the customer notifier gets the email strategy?**
 
 Option 1: Redesign Your Interfaces
 ==================================

@@ -6,9 +6,6 @@
 
 The integration with :doc:`ASP.NET Core <aspnetcore>` is very similar to this since the whole framework has unified the abstraction around dependency injection. Our :doc:`ASP.NET Core integration docs<aspnetcore>` have more info on specific topics relating to ASP.NET Core (and generically hosted application) usage.
 
-.. contents::
-  :local:
-
 Quick Start
 ===========
 

@@ -6,9 +6,6 @@ You don't. A container is immutable once ``Build()`` returns - ``ContainerBuilde
 
 What you almost always want instead is one of two things: decide the registration up front, or scope the difference to a child lifetime scope.
 
-.. contents::
-  :local:
-
 Decide at Registration Time
 ===========================
 

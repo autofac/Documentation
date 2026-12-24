@@ -16,9 +16,6 @@ In all cases, **at the time the container is built, the component will be activa
 
     **Avoid overusing startup logic**: The ability to run startup logic on container build may feel like it's also a good fit for orchestrating general application startup logic. **Application startup is a separate concern from dependency management.** Given the ordering and other challenges you may run into, it is recommended you keep *application startup* logic separate from *dependency management* logic.
 
-.. contents::
-  :local:
-
 Startable Components
 ====================
 

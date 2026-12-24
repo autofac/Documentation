@@ -8,10 +8,6 @@ Autofac encourages programmatic configuration through the ``ContainerBuilder`` c
 
 Before diving too deeply into JSON/XML configuration, be sure to read :doc:`Modules<modules>` - this explains how to handle more complex scenarios than the basic JSON/XML component registration will allow. Configuration in JSON/XML is not a feature-for-feature replacement for programmatic configuration, so complex scenarios may require a combination of JSON/XML and modules.
 
-.. contents::
-  :local:
-  :depth: 2
-
 Configuring With Microsoft Configuration (4.0+)
 ===============================================
 
