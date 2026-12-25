@@ -20,7 +20,16 @@ The sources Autofac ships, including open generics, adapters, and decorators, al
 Load-Context Lifetime Scopes
 ============================
 
-A scope from ``BeginLoadContextLifetimeScope`` runs its own copy of each ``IPerScopeRegistrationSource``, such as ``AnyConcreteTypeNotAlreadyRegisteredSource`` and the one that provides ``IEnumerable<T>``, and no longer also gets what those sources provided in the container (`issue #1541 <https://github.com/autofac/Autofac/issues/1541>`_). A ``SingleInstance`` component from ``AnyConcreteTypeNotAlreadyRegisteredSource`` is now the scope's own, where before the scope shared the container's if the container had resolved the type first. Collections there no longer list a per-scope source's components twice. See :doc:`../advanced/scopes-loadcontexts`.
+A scope from ``BeginLoadContextLifetimeScope`` now decides how to look up a service by the service itself. For a service whose type, key, or generic arguments come from a collectible load context that no scope above owns, the scope runs its own copy of each registration source above it rather than asking its parents. Every other service is looked up exactly as in an ordinary child scope. The context now unloads after resolving its types through open generics, adapters such as ``Func<T>`` and ``Lazy<T>``, decorators, and contravariance, and from under configured child scopes (`issue #1542 <https://github.com/autofac/Autofac/issues/1542>`_, `issue #1551 <https://github.com/autofac/Autofac/issues/1551>`_, `issue #1552 <https://github.com/autofac/Autofac/issues/1552>`_). What the container keeps for other services no longer depends on which scope looked them up first (`issue #1541 <https://github.com/autofac/Autofac/issues/1541>`_).
+
+- What a container registration makes for a type from the load context belongs to the load-context scope, including ``SingleInstance`` components and instances a lifetime would share in a scope above, such as ``InstancePerMatchingLifetimeScope`` with an outer scope's tag. Sibling load-context scopes each get their own.
+- A ``SingleInstance`` component that ``AnyConcreteTypeNotAlreadyRegisteredSource`` makes for a type outside the load context is shared with the container, whichever resolves it first. Before, the scope made its own if it resolved the type first.
+- ``IPerScopeRegistrationSource`` is removed, and ``AnyConcreteTypeNotAlreadyRegisteredSource`` no longer implements it. Remove it from your own sources.
+- A container registration source that returns the load context's types for a service of an application type, such as one that scans loaded assemblies for ``IPlugin``, keeps the context alive. Register it in the load-context scope instead. Before, this worked only for a source implementing ``IPerScopeRegistrationSource`` in a scope directly under the container.
+- A keyed service whose key is an application object holding a type from the load context, such as a tuple, also keeps the context alive once the scope looks it up. Use the type itself, or an instance of a type from the load context, as the key.
+- A registration source that throws during a load-context scope's lookup isn't asked again by the next lookup of that service, as in any other scope.
+
+See :doc:`../advanced/scopes-loadcontexts`.
 
 Decorator Registration
 ======================

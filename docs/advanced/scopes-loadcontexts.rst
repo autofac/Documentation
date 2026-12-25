@@ -70,7 +70,9 @@ You indicate that a lifetime scope is for an ``AssemblyLoadContext`` with the ne
 
   AssemblyLoadContexts are tricky to use in such a way that unloading is guaranteed every time (whether using Autofac or not). See the dotnet documentation on `troubleshooting unloadability <https://learn.microsoft.com/en-us/dotnet/standard/assembly/unloadability#troubleshoot-unloadability-issues>`_ if you run into problems.
 
-A load context scope runs its own copy of each per-scope registration source, such as ``AnyConcreteTypeNotAlreadyRegisteredSource``. From Autofac 10, what those sources provide there, ``SingleInstance`` components included, belongs to the scope and isn't shared with the container.
+From Autofac 10, a load context scope looks up a service the way any child scope does, unless the service's type, key, or generic arguments come from its load context, such as ``IRepository<MyPlugin>`` or ``Func<MyPlugin>``. For those, it runs its own copy of each registration source above it rather than asking its parents. What the container's open generics, adapters, and decorators make for the plugin's types belongs to the load context scope and is released with it, including ``SingleInstance`` components.
+
+Autofac can't tell that a service involves the plugin when nothing in the service names a plugin type. A registration source in the container that returns plugin types for an application's service, such as one that scans loaded assemblies for implementations of ``IPlugin``, keeps the load context alive, as does a keyed service whose key is an application object holding a plugin type. Register such a source in the load context scope, and use plugin types, or instances of them, as keys.
 
 You can create additional lifetime scopes from your "load context scope" using the regular ``BeginLifetimeScope`` method, without needing to further track your load context.
 
