@@ -174,6 +174,26 @@ The second option is to declare the interceptor at Autofac registration time. Yo
            .InterceptedBy(typeof(CallLogger));
     builder.Register(c => new CallLogger(Console.Out));
 
+Intercept Decorators
+--------------------
+
+As of ``Autofac.Extras.DynamicProxy`` 9.0.0, which requires Autofac 10, a :doc:`decorator <adapters-decorators>` registration can be intercepted with the same chained syntax. The proxy wraps the decorator itself, so the decorator and the component it decorates each get their own interceptors.
+
+.. sourcecode:: csharp
+
+    var builder = new ContainerBuilder();
+    builder.RegisterType<CallLogger>();
+    builder.RegisterType<CallTimer>();
+    builder.RegisterType<SomeType>()
+           .As<ISomeInterface>()
+           .EnableInterfaceInterceptors()
+           .InterceptedBy(typeof(CallLogger));
+    builder.RegisterDecorator<CachingDecorator, ISomeInterface>()
+           .EnableInterfaceInterceptors()
+           .InterceptedBy(typeof(CallTimer));
+
+``[Intercept]`` on the decorator type works too, and so does ``RegisterGenericDecorator``. Only interface interception is available for decorators, so the decorated service must be an interface.
+
 Tips
 ====
 
