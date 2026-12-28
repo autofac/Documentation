@@ -145,6 +145,18 @@ The Application Insights ``FabricTelemetryInitializer`` is the canonical example
 
 Resolve the context from the ``IComponentContext`` passed to the registration delegate, as shown, rather than capturing it - the instance is registered just before the action runs, while the scope is still being built.
 
+As of ``Autofac.ServiceFabric`` 6.0.0, ``RegisterStatelessService``, ``RegisterStatefulService``, and ``RegisterActor`` also take a ``configurationAction``, which runs only for that registration's scopes, after the global one. Use it for registrations a single service needs, such as a stateful service's ``IReliableStateManager``, instead of guarding the global action with type checks:
+
+.. sourcecode:: csharp
+
+    builder.RegisterStatefulService<OrderService>(
+      "OrderServiceType",
+      configurationAction: b =>
+        b.Register(c => c.Resolve<OrderService>().StateManager)
+          .As<IReliableStateManager>());
+
+Pass the action by name. The ``lifetimeScopeTag`` parameter before it is an ``object``, so an action passed by position binds to the tag instead.
+
 Per-Request Scopes
 ==================
 
