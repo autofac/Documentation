@@ -208,3 +208,8 @@ If you don't reference the Service Fabric packages yourself, you'll silently get
 .. note::
 
    Building against an older SDK than you run against is expected and supported here - the Service Fabric assemblies keep the same assembly version across package releases, so there's no binding difference. Microsoft documents the SDK as backwards compatible, and which SDK versions pair with which cluster runtime is listed in the `Service Fabric versions <https://learn.microsoft.com/azure/service-fabric/service-fabric-versions>`_ reference.
+
+Example
+=======
+
+There is an example project showing Service Fabric integration `in the Autofac examples repository <https://github.com/autofac/Examples/tree/main/src/ServiceFabricExample>`_.
